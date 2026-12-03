@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  Plan d'études LSI3 (semestres 5 et 6) : référentiel des matières utilisé par NotaFSS.
+  Validé par plan_etudes.xsd. Les enseignants sont fictifs.
+-->
+<planEtudes xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+            xsi:noNamespaceSchemaLocation="plan_etudes.xsd"
+            anneeUniversitaire="2026-2027">
+    <formation code="LSI3" niveau="3">
+        <intitule>Licence en Sciences de l'Informatique</intitule>
+        <etablissement>Faculté des Sciences de Sfax</etablissement>
+    </formation>
+
+    <enseignants>
+        <enseignant id="E01" grade="Maître de conférences">
+            <nom>Ben Ali</nom>
+            <prenom>Salma</prenom>
+            <email>salma.benali@fss.tn</email>
+        </enseignant>
+        <enseignant id="E02" grade="Maître assistant">
+            <nom>Hammami</nom>
+            <prenom>Karim</prenom>
+            <email>karim.hammami@fss.tn</email>
+        </enseignant>
+        <enseignant id="E03" grade="Professeur">
+            <nom>Jlassi</nom>
+            <prenom>Nadia</prenom>
+            <email>nadia.jlassi@fss.tn</email>
+        </enseignant>
+        <enseignant id="E04" grade="Assistant">
+            <nom>Mansour</nom>
+            <prenom>Rami</prenom>
+            <email>rami.mansour@fss.tn</email>
+        </enseignant>
+    </enseignants>
+
+    <semestres>
+        <semestre numero="5">
+            <matiere code="SOA301" coefficient="3" credits="6" enseignant="E01">
+                <nom>Architecture SOA et services web</nom>
+                <volumeHoraire cours="21" td="10.5" tp="21"/>
+            </matiere>
+            <matiere code="JEE302" coefficient="3" credits="6" enseignant="E02">
+                <nom>Java EE</nom>
+                <volumeHoraire cours="21" tp="31.5"/>
+            </matiere>
+            <matiere code="BDA303" coefficient="2" credits="4" enseignant="E03">
+                <nom>Bases de données avancées</nom>
+                <volumeHoraire cours="21" td="10.5" tp="10.5"/>
+            </matiere>
+        </semestre>
+        <semestre numero="6">
+            <matiere code="RES304" coefficient="2" credits="5" enseignant="E03">
+                <nom>Réseaux</nom>
+                <volumeHoraire cours="21" td="21"/>
+            </matiere>
+            <matiere code="GLO306" coefficient="2" credits="5" enseignant="E01">
+                <nom>Génie logiciel</nom>
+                <volumeHoraire cours="21" td="21"/>
+            </matiere>
+            <matiere code="ANG305" coefficient="1" credits="4" enseignant="E04">
+                <nom>Anglais</nom>
+                <volumeHoraire cours="0" td="31.5"/>
+            </matiere>
+        </semestre>
+    </semestres>
+</planEtudes>

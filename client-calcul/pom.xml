@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+
+    <groupId>fss.notafss</groupId>
+    <artifactId>client-calcul</artifactId>
+    <version>1.0</version>
+    <name>NotaFSS - Client SOAP (proxy généré par wsimport)</name>
+
+    <!--
+      Le proxy (stub) est généré à partir du WSDL du service Calcul.
+      Le service Calcul doit donc être LANCÉ avant :  mvn clean install
+      Les classes générées arrivent dans target/generated-sources/wsimport
+      (paquet fss.notafss.client.calcul.proxy) puis dans le jar installé,
+      utilisé par le service Notes.
+    -->
+    <properties>
+        <maven.compiler.release>17</maven.compiler.release>
+        <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+        <calcul.wsdl>http://localhost:8081/NotaFSS/CalculService?wsdl</calcul.wsdl>
+    </properties>
+
+    <dependencies>
+        <dependency>
+            <groupId>jakarta.xml.ws</groupId>
+            <artifactId>jakarta.xml.ws-api</artifactId>
+            <version>4.0.2</version>
+        </dependency>
+        <dependency>
+            <groupId>com.sun.xml.ws</groupId>
+            <artifactId>jaxws-rt</artifactId>
+            <version>4.0.2</version>
+        </dependency>
+    </dependencies>
+
+    <build>
+        <plugins>
+            <!-- wsimport : génère le proxy client à partir du WSDL (équivalent de idlj en CORBA) -->
+            <plugin>
+                <groupId>com.sun.xml.ws</groupId>
+                <artifactId>jaxws-maven-plugin</artifactId>
+                <version>4.0.2</version>
+                <executions>
+                    <execution>
+                        <goals>
+                            <goal>wsimport</goal>
+                        </goals>
+                    </execution>
+                </executions>
+                <configuration>
+                    <wsdlUrls>
+                        <wsdlUrl>${calcul.wsdl}</wsdlUrl>
+                    </wsdlUrls>
+                    <packageName>fss.notafss.client.calcul.proxy</packageName>
+                    <keep>true</keep>
+                </configuration>
+            </plugin>
+            <!-- mvn exec:java  => démonstration du proxy en console -->
+            <plugin>
+                <groupId>org.codehaus.mojo</groupId>
+                <artifactId>exec-maven-plugin</artifactId>
+                <version>3.1.1</version>
+                <configuration>
+                    <mainClass>fss.notafss.client.calcul.ClientConsole</mainClass>
+                </configuration>
+            </plugin>
+        </plugins>
+    </build>
+</project>

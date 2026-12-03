@@ -1,0 +1,19 @@
+<cv dateEdition="2026-12-02">
+  <etudiant id="1" matricule="21301001">
+    <nom>Essafi</nom> <prenom>Mohamed Yassine</prenom>
+  </etudiant>
+  <resultat> <moyenne>15.8</moyenne> <mention>Bien</mention> </resultat>
+  <competences>
+    <competence code="JAVA" transversale="false" evaluee="true">
+      <nom>Programmation Java</nom> <pourcentage>80.0</pourcentage>
+    </competence>
+    <competence code="XML" transversale="false" evaluee="true">
+      <nom>XML et services web</nom> <pourcentage>85.0</pourcentage>
+    </competence>
+    <!-- BD, RES, GL, C, ANG … -->
+  </competences>
+  <langues> <langue niveau="B2">Anglais</langue> <langue niveau="C1">Français</langue> </langues>
+  <certificats>
+    <certificat code="ORA-JSE17" annee="2026"> <nom>Oracle Java SE 17</nom> … </certificat>
+  </certificats>
+</cv>

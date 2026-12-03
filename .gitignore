@@ -1,0 +1,7 @@
+.superpowers/
+target/
+.idea/
+*.iml
+out/
+**/releves/*.xml
+presentation/src/html/

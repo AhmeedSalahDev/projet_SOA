@@ -1,0 +1,1757 @@
+{
+ "info": {
+  "name": "NotaFSS – tests des services REST",
+  "description": "Ordre conseillé : exécuter la collection entière (Run) sur le jeu de test (database/notafss.sql réimporté). Variables : notes, releves.",
+  "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+ },
+ "variable": [
+  {
+   "key": "notes",
+   "value": "http://localhost:8080/notafss-notes"
+  },
+  {
+   "key": "releves",
+   "value": "http://localhost:8080/notafss-releves"
+  },
+  {
+   "key": "etudiantId",
+   "value": ""
+  },
+  {
+   "key": "matiereId",
+   "value": ""
+  },
+  {
+   "key": "noteId",
+   "value": ""
+  },
+  {
+   "key": "offreId",
+   "value": ""
+  }
+ ],
+ "item": [
+  {
+   "name": "1. Étudiants (CRUD)",
+   "item": [
+    {
+     "name": "GET liste des étudiants",
+     "event": [
+      {
+       "listen": "test",
+       "script": {
+        "type": "text/javascript",
+        "exec": [
+         "pm.test(\"Statut 200\", () => pm.response.to.have.status(200));",
+         "pm.test(\"Tableau JSON\", () => pm.expect(pm.response.json()).to.be.an(\"array\"));"
+        ]
+       }
+      }
+     ],
+     "request": {
+      "method": "GET",
+      "header": [],
+      "url": {
+       "raw": "{{notes}}/api/etudiants",
+       "host": [
+        "{{notes}}"
+       ],
+       "path": [
+        "api",
+        "etudiants"
+       ]
+      }
+     }
+    },
+    {
+     "name": "GET recherche ?q=trab",
+     "event": [
+      {
+       "listen": "test",
+       "script": {
+        "type": "text/javascript",
+        "exec": [
+         "pm.test(\"Statut 200\", () => pm.response.to.have.status(200));"
+        ]
+       }
+      }
+     ],
+     "request": {
+      "method": "GET",
+      "header": [],
+      "url": {
+       "raw": "{{notes}}/api/etudiants?q=trab",
+       "host": [
+        "{{notes}}"
+       ],
+       "path": [
+        "api",
+        "etudiants"
+       ],
+       "query": [
+        {
+         "key": "q",
+         "value": "trab"
+        }
+       ]
+      }
+     }
+    },
+    {
+     "name": "POST créer un étudiant (201)",
+     "event": [
+      {
+       "listen": "test",
+       "script": {
+        "type": "text/javascript",
+        "exec": [
+         "pm.test(\"Statut 201\", () => pm.response.to.have.status(201));",
+         "if (pm.response.code === 201) pm.collectionVariables.set(\"etudiantId\", pm.response.json().id);",
+         "pm.test(\"En-tête Location\", () => pm.response.to.have.header(\"Location\"));"
+        ]
+       }
+      }
+     ],
+     "request": {
+      "method": "POST",
+      "header": [
+       {
+        "key": "Content-Type",
+        "value": "application/json"
+       }
+      ],
+      "url": {
+       "raw": "{{notes}}/api/etudiants",
+       "host": [
+        "{{notes}}"
+       ],
+       "path": [
+        "api",
+        "etudiants"
+       ]
+      },
+      "body": {
+       "mode": "raw",
+       "raw": "{\n  \"matricule\": \"21301099\",\n  \"nom\": \"Ben Amor\",\n  \"prenom\": \"Ines\",\n  \"email\": \"ines.benamor@fss.tn\"\n}",
+       "options": {
+        "raw": {
+         "language": "json"
+        }
+       }
+      }
+     }
+    },
+    {
+     "name": "POST doublon email (409)",
+     "event": [
+      {
+       "listen": "test",
+       "script": {
+        "type": "text/javascript",
+        "exec": [
+         "pm.test(\"Statut 409\", () => pm.response.to.have.status(409));"
+        ]
+       }
+      }
+     ],
+     "request": {
+      "method": "POST",
+      "header": [
+       {
+        "key": "Content-Type",
+        "value": "application/json"
+       }
+      ],
+      "url": {
+       "raw": "{{notes}}/api/etudiants",
+       "host": [
+        "{{notes}}"
+       ],
+       "path": [
+        "api",
+        "etudiants"
+       ]
+      },
+      "body": {
+       "mode": "raw",
+       "raw": "{\n  \"matricule\": \"21301098\",\n  \"nom\": \"Test\",\n  \"prenom\": \"Doublon\",\n  \"email\": \"ines.benamor@fss.tn\"\n}",
+       "options": {
+        "raw": {
+         "language": "json"
+        }
+       }
+      }
+     }
+    },
+    {
+     "name": "POST email invalide (400)",
+     "event": [
+      {
+       "listen": "test",
+       "script": {
+        "type": "text/javascript",
+        "exec": [
+         "pm.test(\"Statut 400\", () => pm.response.to.have.status(400));"
+        ]
+       }
+      }
+     ],
+     "request": {
+      "method": "POST",
+      "header": [
+       {
+        "key": "Content-Type",
+        "value": "application/json"
+       }
+      ],
+      "url": {
+       "raw": "{{notes}}/api/etudiants",
+       "host": [
+        "{{notes}}"
+       ],
+       "path": [
+        "api",
+        "etudiants"
+       ]
+      },
+      "body": {
+       "mode": "raw",
+       "raw": "{\n  \"matricule\": \"21301097\",\n  \"nom\": \"Test\",\n  \"prenom\": \"Email\",\n  \"email\": \"pas-un-email\"\n}",
+       "options": {
+        "raw": {
+         "language": "json"
+        }
+       }
+      }
+     }
+    },
+    {
+     "name": "GET un étudiant",
+     "event": [
+      {
+       "listen": "test",
+       "script": {
+        "type": "text/javascript",
+        "exec": [
+         "pm.test(\"Statut 200\", () => pm.response.to.have.status(200));"
+        ]
+       }
+      }
+     ],
+     "request": {
+      "method": "GET",
+      "header": [],
+      "url": {
+       "raw": "{{notes}}/api/etudiants/{{etudiantId}}",
+       "host": [
+        "{{notes}}"
+       ],
+       "path": [
+        "api",
+        "etudiants",
+        "{{etudiantId}}"
+       ]
+      }
+     }
+    },
+    {
+     "name": "PUT modifier l'étudiant",
+     "event": [
+      {
+       "listen": "test",
+       "script": {
+        "type": "text/javascript",
+        "exec": [
+         "pm.test(\"Statut 200\", () => pm.response.to.have.status(200));"
+        ]
+       }
+      }
+     ],
+     "request": {
+      "method": "PUT",
+      "header": [
+       {
+        "key": "Content-Type",
+        "value": "application/json"
+       }
+      ],
+      "url": {
+       "raw": "{{notes}}/api/etudiants/{{etudiantId}}",
+       "host": [
+        "{{notes}}"
+       ],
+       "path": [
+        "api",
+        "etudiants",
+        "{{etudiantId}}"
+       ]
+      },
+      "body": {
+       "mode": "raw",
+       "raw": "{\n  \"matricule\": \"21301099\",\n  \"nom\": \"Ben Amor\",\n  \"prenom\": \"Inès\",\n  \"email\": \"ines.benamor@fss.tn\"\n}",
+       "options": {
+        "raw": {
+         "language": "json"
+        }
+       }
+      }
+     }
+    },
+    {
+     "name": "GET étudiant inexistant (404)",
+     "event": [
+      {
+       "listen": "test",
+       "script": {
+        "type": "text/javascript",
+        "exec": [
+         "pm.test(\"Statut 404\", () => pm.response.to.have.status(404));"
+        ]
+       }
+      }
+     ],
+     "request": {
+      "method": "GET",
+      "header": [],
+      "url": {
+       "raw": "{{notes}}/api/etudiants/9999",
+       "host": [
+        "{{notes}}"
+       ],
+       "path": [
+        "api",
+        "etudiants",
+        "9999"
+       ]
+      }
+     }
+    }
+   ]
+  },
+  {
+   "name": "2. Matières (CRUD)",
+   "item": [
+    {
+     "name": "GET liste des matières",
+     "event": [
+      {
+       "listen": "test",
+       "script": {
+        "type": "text/javascript",
+        "exec": [
+         "pm.test(\"Statut 200\", () => pm.response.to.have.status(200));"
+        ]
+       }
+      }
+     ],
+     "request": {
+      "method": "GET",
+      "header": [],
+      "url": {
+       "raw": "{{notes}}/api/matieres",
+       "host": [
+        "{{notes}}"
+       ],
+       "path": [
+        "api",
+        "matieres"
+       ]
+      }
+     }
+    },
+    {
+     "name": "POST créer une matière (201)",
+     "event": [
+      {
+       "listen": "test",
+       "script": {
+        "type": "text/javascript",
+        "exec": [
+         "pm.test(\"Statut 201\", () => pm.response.to.have.status(201));",
+         "if (pm.response.code === 201) pm.collectionVariables.set(\"matiereId\", pm.response.json().id);"
+        ]
+       }
+      }
+     ],
+     "request": {
+      "method": "POST",
+      "header": [
+       {
+        "key": "Content-Type",
+        "value": "application/json"
+       }
+      ],
+      "url": {
+       "raw": "{{notes}}/api/matieres",
+       "host": [
+        "{{notes}}"
+       ],
+       "path": [
+        "api",
+        "matieres"
+       ]
+      },
+      "body": {
+       "mode": "raw",
+       "raw": "{\n  \"code\": \"IAG307\",\n  \"nom\": \"Intelligence artificielle\",\n  \"coefficient\": 2\n}",
+       "options": {
+        "raw": {
+         "language": "json"
+        }
+       }
+      }
+     }
+    },
+    {
+     "name": "POST code invalide (400)",
+     "event": [
+      {
+       "listen": "test",
+       "script": {
+        "type": "text/javascript",
+        "exec": [
+         "pm.test(\"Statut 400\", () => pm.response.to.have.status(400));"
+        ]
+       }
+      }
+     ],
+     "request": {
+      "method": "POST",
+      "header": [
+       {
+        "key": "Content-Type",
+        "value": "application/json"
+       }
+      ],
+      "url": {
+       "raw": "{{notes}}/api/matieres",
+       "host": [
+        "{{notes}}"
+       ],
+       "path": [
+        "api",
+        "matieres"
+       ]
+      },
+      "body": {
+       "mode": "raw",
+       "raw": "{\n  \"code\": \"ia1\",\n  \"nom\": \"IA\",\n  \"coefficient\": 2\n}",
+       "options": {
+        "raw": {
+         "language": "json"
+        }
+       }
+      }
+     }
+    },
+    {
+     "name": "POST coefficient 9 (400)",
+     "event": [
+      {
+       "listen": "test",
+       "script": {
+        "type": "text/javascript",
+        "exec": [
+         "pm.test(\"Statut 400\", () => pm.response.to.have.status(400));"
+        ]
+       }
+      }
+     ],
+     "request": {
+      "method": "POST",
+      "header": [
+       {
+        "key": "Content-Type",
+        "value": "application/json"
+       }
+      ],
+      "url": {
+       "raw": "{{notes}}/api/matieres",
+       "host": [
+        "{{notes}}"
+       ],
+       "path": [
+        "api",
+        "matieres"
+       ]
+      },
+      "body": {
+       "mode": "raw",
+       "raw": "{\n  \"code\": \"IAG308\",\n  \"nom\": \"IA\",\n  \"coefficient\": 9\n}",
+       "options": {
+        "raw": {
+         "language": "json"
+        }
+       }
+      }
+     }
+    },
+    {
+     "name": "PUT modifier la matière",
+     "event": [
+      {
+       "listen": "test",
+       "script": {
+        "type": "text/javascript",
+        "exec": [
+         "pm.test(\"Statut 200\", () => pm.response.to.have.status(200));"
+        ]
+       }
+      }
+     ],
+     "request": {
+      "method": "PUT",
+      "header": [
+       {
+        "key": "Content-Type",
+        "value": "application/json"
+       }
+      ],
+      "url": {
+       "raw": "{{notes}}/api/matieres/{{matiereId}}",
+       "host": [
+        "{{notes}}"
+       ],
+       "path": [
+        "api",
+        "matieres",
+        "{{matiereId}}"
+       ]
+      },
+      "body": {
+       "mode": "raw",
+       "raw": "{\n  \"code\": \"IAG307\",\n  \"nom\": \"Intelligence artificielle\",\n  \"coefficient\": 3\n}",
+       "options": {
+        "raw": {
+         "language": "json"
+        }
+       }
+      }
+     }
+    }
+   ]
+  },
+  {
+   "name": "3. Notes (CRUD)",
+   "item": [
+    {
+     "name": "POST saisir une note (201)",
+     "event": [
+      {
+       "listen": "test",
+       "script": {
+        "type": "text/javascript",
+        "exec": [
+         "pm.test(\"Statut 201\", () => pm.response.to.have.status(201));",
+         "if (pm.response.code === 201) pm.collectionVariables.set(\"noteId\", pm.response.json().id);"
+        ]
+       }
+      }
+     ],
+     "request": {
+      "method": "POST",
+      "header": [
+       {
+        "key": "Content-Type",
+        "value": "application/json"
+       }
+      ],
+      "url": {
+       "raw": "{{notes}}/api/notes",
+       "host": [
+        "{{notes}}"
+       ],
+       "path": [
+        "api",
+        "notes"
+       ]
+      },
+      "body": {
+       "mode": "raw",
+       "raw": "{\n  \"etudiantId\": {{etudiantId}},\n  \"matiereId\": {{matiereId}},\n  \"valeur\": 13.5\n}",
+       "options": {
+        "raw": {
+         "language": "json"
+        }
+       }
+      }
+     }
+    },
+    {
+     "name": "POST même note une 2e fois (409)",
+     "event": [
+      {
+       "listen": "test",
+       "script": {
+        "type": "text/javascript",
+        "exec": [
+         "pm.test(\"Statut 409\", () => pm.response.to.have.status(409));"
+        ]
+       }
+      }
+     ],
+     "request": {
+      "method": "POST",
+      "header": [
+       {
+        "key": "Content-Type",
+        "value": "application/json"
+       }
+      ],
+      "url": {
+       "raw": "{{notes}}/api/notes",
+       "host": [
+        "{{notes}}"
+       ],
+       "path": [
+        "api",
+        "notes"
+       ]
+      },
+      "body": {
+       "mode": "raw",
+       "raw": "{\n  \"etudiantId\": {{etudiantId}},\n  \"matiereId\": {{matiereId}},\n  \"valeur\": 12\n}",
+       "options": {
+        "raw": {
+         "language": "json"
+        }
+       }
+      }
+     }
+    },
+    {
+     "name": "POST note 25 (400)",
+     "event": [
+      {
+       "listen": "test",
+       "script": {
+        "type": "text/javascript",
+        "exec": [
+         "pm.test(\"Statut 400\", () => pm.response.to.have.status(400));"
+        ]
+       }
+      }
+     ],
+     "request": {
+      "method": "POST",
+      "header": [
+       {
+        "key": "Content-Type",
+        "value": "application/json"
+       }
+      ],
+      "url": {
+       "raw": "{{notes}}/api/notes",
+       "host": [
+        "{{notes}}"
+       ],
+       "path": [
+        "api",
+        "notes"
+       ]
+      },
+      "body": {
+       "mode": "raw",
+       "raw": "{\n  \"etudiantId\": {{etudiantId}},\n  \"matiereId\": 1,\n  \"valeur\": 25\n}",
+       "options": {
+        "raw": {
+         "language": "json"
+        }
+       }
+      }
+     }
+    },
+    {
+     "name": "GET notes d'un étudiant",
+     "event": [
+      {
+       "listen": "test",
+       "script": {
+        "type": "text/javascript",
+        "exec": [
+         "pm.test(\"Statut 200\", () => pm.response.to.have.status(200));"
+        ]
+       }
+      }
+     ],
+     "request": {
+      "method": "GET",
+      "header": [],
+      "url": {
+       "raw": "{{notes}}/api/etudiants/{{etudiantId}}/notes",
+       "host": [
+        "{{notes}}"
+       ],
+       "path": [
+        "api",
+        "etudiants",
+        "{{etudiantId}}",
+        "notes"
+       ]
+      }
+     }
+    },
+    {
+     "name": "PUT modifier la note",
+     "event": [
+      {
+       "listen": "test",
+       "script": {
+        "type": "text/javascript",
+        "exec": [
+         "pm.test(\"Statut 200\", () => pm.response.to.have.status(200));"
+        ]
+       }
+      }
+     ],
+     "request": {
+      "method": "PUT",
+      "header": [
+       {
+        "key": "Content-Type",
+        "value": "application/json"
+       }
+      ],
+      "url": {
+       "raw": "{{notes}}/api/notes/{{noteId}}",
+       "host": [
+        "{{notes}}"
+       ],
+       "path": [
+        "api",
+        "notes",
+        "{{noteId}}"
+       ]
+      },
+      "body": {
+       "mode": "raw",
+       "raw": "{\n  \"valeur\": 15\n}",
+       "options": {
+        "raw": {
+         "language": "json"
+        }
+       }
+      }
+     }
+    },
+    {
+     "name": "GET une note",
+     "event": [
+      {
+       "listen": "test",
+       "script": {
+        "type": "text/javascript",
+        "exec": [
+         "pm.test(\"Statut 200\", () => pm.response.to.have.status(200));"
+        ]
+       }
+      }
+     ],
+     "request": {
+      "method": "GET",
+      "header": [],
+      "url": {
+       "raw": "{{notes}}/api/notes/{{noteId}}",
+       "host": [
+        "{{notes}}"
+       ],
+       "path": [
+        "api",
+        "notes",
+        "{{noteId}}"
+       ]
+      }
+     }
+    }
+   ]
+  },
+  {
+   "name": "4. Résultats (REST → SOAP)",
+   "item": [
+    {
+     "name": "GET résultat de l'étudiant 1",
+     "event": [
+      {
+       "listen": "test",
+       "script": {
+        "type": "text/javascript",
+        "exec": [
+         "pm.test(\"Statut 200\", () => pm.response.to.have.status(200));",
+         "pm.test(\"Moyenne 15.8 – Bien – Admis\", () => { const r = pm.response.json(); pm.expect(r.moyenne).to.eql(15.8); pm.expect(r.mention).to.eql(\"Bien\"); pm.expect(r.decision).to.eql(\"Admis\"); });"
+        ]
+       }
+      }
+     ],
+     "request": {
+      "method": "GET",
+      "header": [],
+      "url": {
+       "raw": "{{notes}}/api/etudiants/1/resultat",
+       "host": [
+        "{{notes}}"
+       ],
+       "path": [
+        "api",
+        "etudiants",
+        "1",
+        "resultat"
+       ]
+      }
+     }
+    },
+    {
+     "name": "GET résultat de l'étudiante 5 (Rattrapage)",
+     "event": [
+      {
+       "listen": "test",
+       "script": {
+        "type": "text/javascript",
+        "exec": [
+         "pm.test(\"Statut 200\", () => pm.response.to.have.status(200));",
+         "pm.test(\"Rattrapage\", () => pm.expect(pm.response.json().decision).to.eql(\"Rattrapage\"));"
+        ]
+       }
+      }
+     ],
+     "request": {
+      "method": "GET",
+      "header": [],
+      "url": {
+       "raw": "{{notes}}/api/etudiants/5/resultat",
+       "host": [
+        "{{notes}}"
+       ],
+       "path": [
+        "api",
+        "etudiants",
+        "5",
+        "resultat"
+       ]
+      }
+     }
+    },
+    {
+     "name": "GET résultat de l'étudiant créé",
+     "event": [
+      {
+       "listen": "test",
+       "script": {
+        "type": "text/javascript",
+        "exec": [
+         "pm.test(\"Statut 200\", () => pm.response.to.have.status(200));"
+        ]
+       }
+      }
+     ],
+     "request": {
+      "method": "GET",
+      "header": [],
+      "url": {
+       "raw": "{{notes}}/api/etudiants/{{etudiantId}}/resultat",
+       "host": [
+        "{{notes}}"
+       ],
+       "path": [
+        "api",
+        "etudiants",
+        "{{etudiantId}}",
+        "resultat"
+       ]
+      }
+     }
+    }
+   ]
+  },
+  {
+   "name": "5. Relevés XML",
+   "item": [
+    {
+     "name": "GET relevé XML de l'étudiant 1",
+     "event": [
+      {
+       "listen": "test",
+       "script": {
+        "type": "text/javascript",
+        "exec": [
+         "pm.test(\"Statut 200\", () => pm.response.to.have.status(200));",
+         "pm.test(\"XML\", () => pm.expect(pm.response.text()).to.include(\"<releve\"));"
+        ]
+       }
+      }
+     ],
+     "request": {
+      "method": "GET",
+      "header": [],
+      "url": {
+       "raw": "{{releves}}/api/releves/1",
+       "host": [
+        "{{releves}}"
+       ],
+       "path": [
+        "api",
+        "releves",
+        "1"
+       ]
+      }
+     }
+    },
+    {
+     "name": "GET XPath matières validées",
+     "event": [
+      {
+       "listen": "test",
+       "script": {
+        "type": "text/javascript",
+        "exec": [
+         "pm.test(\"Statut 200\", () => pm.response.to.have.status(200));"
+        ]
+       }
+      }
+     ],
+     "request": {
+      "method": "GET",
+      "header": [],
+      "url": {
+       "raw": "{{releves}}/api/releves/1/xpath?expr=%2F%2Fmatiere%5Bnote%3E%3D10%5D%2F%40code",
+       "host": [
+        "{{releves}}"
+       ],
+       "path": [
+        "api",
+        "releves",
+        "1",
+        "xpath"
+       ],
+       "query": [
+        {
+         "key": "expr",
+         "value": "%2F%2Fmatiere%5Bnote%3E%3D10%5D%2F%40code"
+        }
+       ]
+      }
+     }
+    },
+    {
+     "name": "GET XPath count()",
+     "event": [
+      {
+       "listen": "test",
+       "script": {
+        "type": "text/javascript",
+        "exec": [
+         "pm.test(\"Statut 200\", () => pm.response.to.have.status(200));"
+        ]
+       }
+      }
+     ],
+     "request": {
+      "method": "GET",
+      "header": [],
+      "url": {
+       "raw": "{{releves}}/api/releves/1/xpath?expr=count(%2F%2Fmatiere)",
+       "host": [
+        "{{releves}}"
+       ],
+       "path": [
+        "api",
+        "releves",
+        "1",
+        "xpath"
+       ],
+       "query": [
+        {
+         "key": "expr",
+         "value": "count(%2F%2Fmatiere)"
+        }
+       ]
+      }
+     }
+    },
+    {
+     "name": "GET requêtes prédéfinies",
+     "event": [
+      {
+       "listen": "test",
+       "script": {
+        "type": "text/javascript",
+        "exec": [
+         "pm.test(\"Statut 200\", () => pm.response.to.have.status(200));"
+        ]
+       }
+      }
+     ],
+     "request": {
+      "method": "GET",
+      "header": [],
+      "url": {
+       "raw": "{{releves}}/api/releves/1/requetes",
+       "host": [
+        "{{releves}}"
+       ],
+       "path": [
+        "api",
+        "releves",
+        "1",
+        "requetes"
+       ]
+      }
+     }
+    },
+    {
+     "name": "GET XPath invalide (400)",
+     "event": [
+      {
+       "listen": "test",
+       "script": {
+        "type": "text/javascript",
+        "exec": [
+         "pm.test(\"Statut 400\", () => pm.response.to.have.status(400));"
+        ]
+       }
+      }
+     ],
+     "request": {
+      "method": "GET",
+      "header": [],
+      "url": {
+       "raw": "{{releves}}/api/releves/1/xpath?expr=%2F%2Fmatiere%5B",
+       "host": [
+        "{{releves}}"
+       ],
+       "path": [
+        "api",
+        "releves",
+        "1",
+        "xpath"
+       ],
+       "query": [
+        {
+         "key": "expr",
+         "value": "%2F%2Fmatiere%5B"
+        }
+       ]
+      }
+     }
+    },
+    {
+     "name": "GET relevé étudiant inconnu (404)",
+     "event": [
+      {
+       "listen": "test",
+       "script": {
+        "type": "text/javascript",
+        "exec": [
+         "pm.test(\"Statut 404\", () => pm.response.to.have.status(404));"
+        ]
+       }
+      }
+     ],
+     "request": {
+      "method": "GET",
+      "header": [],
+      "url": {
+       "raw": "{{releves}}/api/releves/9999",
+       "host": [
+        "{{releves}}"
+       ],
+       "path": [
+        "api",
+        "releves",
+        "9999"
+       ]
+      }
+     }
+    }
+   ]
+  },
+  {
+   "name": "6. Employabilité (compétences, offres, classement, CV)",
+   "item": [
+    {
+     "name": "GET référentiel des compétences",
+     "event": [
+      {
+       "listen": "test",
+       "script": {
+        "type": "text/javascript",
+        "exec": [
+         "pm.test(\"Statut 200\", () => pm.response.to.have.status(200));",
+         "pm.test(\"7 compétences\", () => pm.expect(pm.response.json().length).to.eql(7));",
+         "pm.test(\"Anglais transversale\", () => pm.expect(pm.response.json().find(c => c.code === \"ANG\").transversale).to.be.true);"
+        ]
+       }
+      }
+     ],
+     "request": {
+      "method": "GET",
+      "header": [],
+      "url": {
+       "raw": "{{notes}}/api/competences",
+       "host": [
+        "{{notes}}"
+       ],
+       "path": [
+        "api",
+        "competences"
+       ]
+      }
+     }
+    },
+    {
+     "name": "GET profil de compétences (étudiant 1)",
+     "event": [
+      {
+       "listen": "test",
+       "script": {
+        "type": "text/javascript",
+        "exec": [
+         "pm.test(\"Statut 200\", () => pm.response.to.have.status(200));",
+         "const p = pm.response.json();",
+         "pm.test(\"Java = 80 %\", () => pm.expect(p.competences.find(c => c.code === \"JAVA\").pourcentage).to.eql(80));",
+         "pm.test(\"Langues et certificats\", () => { pm.expect(p.langues.length).to.be.above(0); pm.expect(p.certificats.length).to.be.above(0); });"
+        ]
+       }
+      }
+     ],
+     "request": {
+      "method": "GET",
+      "header": [],
+      "url": {
+       "raw": "{{notes}}/api/etudiants/1/competences",
+       "host": [
+        "{{notes}}"
+       ],
+       "path": [
+        "api",
+        "etudiants",
+        "1",
+        "competences"
+       ]
+      }
+     }
+    },
+    {
+     "name": "POST langue (201)",
+     "event": [
+      {
+       "listen": "test",
+       "script": {
+        "type": "text/javascript",
+        "exec": [
+         "pm.test(\"Statut 201\", () => pm.response.to.have.status(201));",
+         "pm.test(\"Niveau normalisé\", () => pm.expect(pm.response.json().niveau).to.eql(\"A2\"));"
+        ]
+       }
+      }
+     ],
+     "request": {
+      "method": "POST",
+      "header": [
+       {
+        "key": "Content-Type",
+        "value": "application/json"
+       }
+      ],
+      "url": {
+       "raw": "{{notes}}/api/etudiants/1/langues",
+       "host": [
+        "{{notes}}"
+       ],
+       "path": [
+        "api",
+        "etudiants",
+        "1",
+        "langues"
+       ]
+      },
+      "body": {
+       "mode": "raw",
+       "raw": "{\n  \"langue\": \"Espagnol\",\n  \"niveau\": \"a2\"\n}"
+      }
+     }
+    },
+    {
+     "name": "POST langue déjà présente (409)",
+     "event": [
+      {
+       "listen": "test",
+       "script": {
+        "type": "text/javascript",
+        "exec": [
+         "pm.test(\"Statut 409\", () => pm.response.to.have.status(409));",
+         "pm.test(\"Erreur JSON\", () => pm.expect(pm.response.json().status).to.eql(409));"
+        ]
+       }
+      }
+     ],
+     "request": {
+      "method": "POST",
+      "header": [
+       {
+        "key": "Content-Type",
+        "value": "application/json"
+       }
+      ],
+      "url": {
+       "raw": "{{notes}}/api/etudiants/1/langues",
+       "host": [
+        "{{notes}}"
+       ],
+       "path": [
+        "api",
+        "etudiants",
+        "1",
+        "langues"
+       ]
+      },
+      "body": {
+       "mode": "raw",
+       "raw": "{\n  \"langue\": \"espagnol\",\n  \"niveau\": \"B1\"\n}"
+      }
+     }
+    },
+    {
+     "name": "POST niveau invalide B3 (400)",
+     "event": [
+      {
+       "listen": "test",
+       "script": {
+        "type": "text/javascript",
+        "exec": [
+         "pm.test(\"Statut 400\", () => pm.response.to.have.status(400));"
+        ]
+       }
+      }
+     ],
+     "request": {
+      "method": "POST",
+      "header": [
+       {
+        "key": "Content-Type",
+        "value": "application/json"
+       }
+      ],
+      "url": {
+       "raw": "{{notes}}/api/etudiants/1/langues",
+       "host": [
+        "{{notes}}"
+       ],
+       "path": [
+        "api",
+        "etudiants",
+        "1",
+        "langues"
+       ]
+      },
+      "body": {
+       "mode": "raw",
+       "raw": "{\n  \"langue\": \"Italien\",\n  \"niveau\": \"B3\"\n}"
+      }
+     }
+    },
+    {
+     "name": "DELETE langue (204)",
+     "event": [
+      {
+       "listen": "test",
+       "script": {
+        "type": "text/javascript",
+        "exec": [
+         "pm.test(\"Statut 204\", () => pm.response.to.have.status(204));"
+        ]
+       }
+      }
+     ],
+     "request": {
+      "method": "DELETE",
+      "header": [],
+      "url": {
+       "raw": "{{notes}}/api/etudiants/1/langues/Espagnol",
+       "host": [
+        "{{notes}}"
+       ],
+       "path": [
+        "api",
+        "etudiants",
+        "1",
+        "langues",
+        "Espagnol"
+       ]
+      }
+     }
+    },
+    {
+     "name": "GET référentiel des certificats",
+     "event": [
+      {
+       "listen": "test",
+       "script": {
+        "type": "text/javascript",
+        "exec": [
+         "pm.test(\"Statut 200\", () => pm.response.to.have.status(200));",
+         "pm.test(\"ORA-JSE17 présent\", () => pm.expect(pm.response.json().map(c => c.code)).to.include(\"ORA-JSE17\"));"
+        ]
+       }
+      }
+     ],
+     "request": {
+      "method": "GET",
+      "header": [],
+      "url": {
+       "raw": "{{notes}}/api/certificats",
+       "host": [
+        "{{notes}}"
+       ],
+       "path": [
+        "api",
+        "certificats"
+       ]
+      }
+     }
+    },
+    {
+     "name": "POST offre (201 + Location)",
+     "event": [
+      {
+       "listen": "test",
+       "script": {
+        "type": "text/javascript",
+        "exec": [
+         "pm.test(\"Statut 201\", () => pm.response.to.have.status(201));",
+         "pm.test(\"En-tête Location\", () => pm.response.to.have.header(\"Location\"));",
+         "pm.collectionVariables.set(\"offreId\", pm.response.json().id);"
+        ]
+       }
+      }
+     ],
+     "request": {
+      "method": "POST",
+      "header": [
+       {
+        "key": "Content-Type",
+        "value": "application/json"
+       }
+      ],
+      "url": {
+       "raw": "{{notes}}/api/offres",
+       "host": [
+        "{{notes}}"
+       ],
+       "path": [
+        "api",
+        "offres"
+       ]
+      },
+      "body": {
+       "mode": "raw",
+       "raw": "{\n  \"reference\": \"OFF-2027-099\",\n  \"titre\": \"Stage Postman : intégration SOA\",\n  \"entreprise\": \"Entreprise de test\",\n  \"type\": \"STAGE\",\n  \"places\": 1,\n  \"langue\": \"Anglais\",\n  \"niveauMin\": \"B1\",\n  \"criteres\": [\n    {\n      \"competence\": \"JAVA\",\n      \"poids\": 50\n    },\n    {\n      \"competence\": \"XML\",\n      \"poids\": 40\n    },\n    {\n      \"competence\": \"ANG\",\n      \"poids\": 10\n    }\n  ],\n  \"bonus\": [\n    {\n      \"certificatId\": 1,\n      \"bonus\": 5\n    }\n  ]\n}"
+      }
+     }
+    },
+    {
+     "name": "PUT offre : critères remplacés (200)",
+     "event": [
+      {
+       "listen": "test",
+       "script": {
+        "type": "text/javascript",
+        "exec": [
+         "pm.test(\"Statut 200\", () => pm.response.to.have.status(200));",
+         "pm.test(\"Nouveaux critères seulement\", () => pm.expect(pm.response.json().criteres.map(c => c.competence)).to.eql([\"JAVA\", \"BD\", \"C\"]));",
+         "pm.test(\"Bonus CCNA\", () => pm.expect(pm.response.json().bonus[0].code).to.eql(\"CCNA\"));"
+        ]
+       }
+      }
+     ],
+     "request": {
+      "method": "PUT",
+      "header": [
+       {
+        "key": "Content-Type",
+        "value": "application/json"
+       }
+      ],
+      "body": {
+       "mode": "raw",
+       "raw": "{\n  \"reference\": \"OFF-2027-099\",\n  \"titre\": \"Stage Postman : intégration SOA (modifié)\",\n  \"entreprise\": \"Entreprise de test\",\n  \"type\": \"STAGE\",\n  \"places\": 2,\n  \"langue\": \"Anglais\",\n  \"niveauMin\": \"B1\",\n  \"criteres\": [\n    {\n      \"competence\": \"JAVA\",\n      \"poids\": 40\n    },\n    {\n      \"competence\": \"BD\",\n      \"poids\": 30\n    },\n    {\n      \"competence\": \"C\",\n      \"poids\": 30\n    }\n  ],\n  \"bonus\": [\n    {\n      \"certificatId\": 2,\n      \"bonus\": 4\n    }\n  ]\n}"
+      },
+      "url": {
+       "raw": "{{notes}}/api/offres/{{offreId}}",
+       "host": [
+        "{{notes}}"
+       ],
+       "path": [
+        "api",
+        "offres",
+        "{{offreId}}"
+       ]
+      }
+     }
+    },
+    {
+     "name": "POST offre poids = 90 % (422)",
+     "event": [
+      {
+       "listen": "test",
+       "script": {
+        "type": "text/javascript",
+        "exec": [
+         "pm.test(\"Statut 422\", () => pm.response.to.have.status(422));",
+         "pm.test(\"Message somme des poids\", () => pm.expect(pm.response.json().message).to.include(\"100\"));"
+        ]
+       }
+      }
+     ],
+     "request": {
+      "method": "POST",
+      "header": [
+       {
+        "key": "Content-Type",
+        "value": "application/json"
+       }
+      ],
+      "url": {
+       "raw": "{{notes}}/api/offres",
+       "host": [
+        "{{notes}}"
+       ],
+       "path": [
+        "api",
+        "offres"
+       ]
+      },
+      "body": {
+       "mode": "raw",
+       "raw": "{\n  \"reference\": \"OFF-2027-098\",\n  \"titre\": \"Stage Postman : intégration SOA\",\n  \"entreprise\": \"Entreprise de test\",\n  \"type\": \"STAGE\",\n  \"places\": 1,\n  \"langue\": \"Anglais\",\n  \"niveauMin\": \"B1\",\n  \"criteres\": [\n    {\n      \"competence\": \"JAVA\",\n      \"poids\": 50\n    },\n    {\n      \"competence\": \"XML\",\n      \"poids\": 40\n    }\n  ],\n  \"bonus\": [\n    {\n      \"certificatId\": 1,\n      \"bonus\": 5\n    }\n  ]\n}"
+      }
+     }
+    },
+    {
+     "name": "POST offre référence existante (409)",
+     "event": [
+      {
+       "listen": "test",
+       "script": {
+        "type": "text/javascript",
+        "exec": [
+         "pm.test(\"Statut 409\", () => pm.response.to.have.status(409));"
+        ]
+       }
+      }
+     ],
+     "request": {
+      "method": "POST",
+      "header": [
+       {
+        "key": "Content-Type",
+        "value": "application/json"
+       }
+      ],
+      "url": {
+       "raw": "{{notes}}/api/offres",
+       "host": [
+        "{{notes}}"
+       ],
+       "path": [
+        "api",
+        "offres"
+       ]
+      },
+      "body": {
+       "mode": "raw",
+       "raw": "{\n  \"reference\": \"OFF-2027-099\",\n  \"titre\": \"Stage Postman : intégration SOA\",\n  \"entreprise\": \"Entreprise de test\",\n  \"type\": \"STAGE\",\n  \"places\": 1,\n  \"langue\": \"Anglais\",\n  \"niveauMin\": \"B1\",\n  \"criteres\": [\n    {\n      \"competence\": \"JAVA\",\n      \"poids\": 50\n    },\n    {\n      \"competence\": \"XML\",\n      \"poids\": 40\n    },\n    {\n      \"competence\": \"ANG\",\n      \"poids\": 10\n    }\n  ],\n  \"bonus\": [\n    {\n      \"certificatId\": 1,\n      \"bonus\": 5\n    }\n  ]\n}"
+      }
+     }
+    },
+    {
+     "name": "GET classement OFF-2027-014 (REST → SOAP)",
+     "event": [
+      {
+       "listen": "test",
+       "script": {
+        "type": "text/javascript",
+        "exec": [
+         "pm.test(\"Statut 200\", () => pm.response.to.have.status(200));",
+         "const c = pm.response.json();",
+         "pm.test(\"1er retenu\", () => pm.expect(c.lignes[0].decision).to.eql(\"RETENU\"));",
+         "pm.test(\"Dernier éliminé (langue)\", () => pm.expect(c.lignes[c.lignes.length - 1].decision).to.eql(\"ELIMINE\"));",
+         "pm.test(\"Anglais ignoré pour le stage\", () => pm.expect(c.lignes[0].details.find(d => d.competence === \"ANG\").retire).to.be.true);"
+        ]
+       }
+      }
+     ],
+     "request": {
+      "method": "GET",
+      "header": [],
+      "url": {
+       "raw": "{{notes}}/api/offres/1/classement",
+       "host": [
+        "{{notes}}"
+       ],
+       "path": [
+        "api",
+        "offres",
+        "1",
+        "classement"
+       ]
+      }
+     }
+    },
+    {
+     "name": "GET offres pour l'étudiant 1",
+     "event": [
+      {
+       "listen": "test",
+       "script": {
+        "type": "text/javascript",
+        "exec": [
+         "pm.test(\"Statut 200\", () => pm.response.to.have.status(200));",
+         "pm.test(\"Toutes les offres\", () => pm.expect(pm.response.json().length).to.be.at.least(3));"
+        ]
+       }
+      }
+     ],
+     "request": {
+      "method": "GET",
+      "header": [],
+      "url": {
+       "raw": "{{notes}}/api/etudiants/1/offres",
+       "host": [
+        "{{notes}}"
+       ],
+       "path": [
+        "api",
+        "etudiants",
+        "1",
+        "offres"
+       ]
+      }
+     }
+    },
+    {
+     "name": "GET CV XML (service Relevés)",
+     "event": [
+      {
+       "listen": "test",
+       "script": {
+        "type": "text/javascript",
+        "exec": [
+         "pm.test(\"Statut 200\", () => pm.response.to.have.status(200));",
+         "pm.test(\"Document <cv>\", () => pm.expect(pm.response.text()).to.include(\"<cv\"));",
+         "pm.test(\"Type XML\", () => pm.expect(pm.response.headers.get(\"Content-Type\")).to.include(\"xml\"));"
+        ]
+       }
+      }
+     ],
+     "request": {
+      "method": "GET",
+      "header": [
+       {
+        "key": "Accept",
+        "value": "application/xml"
+       }
+      ],
+      "url": {
+       "raw": "{{releves}}/api/cv/1",
+       "host": [
+        "{{releves}}"
+       ],
+       "path": [
+        "api",
+        "cv",
+        "1"
+       ]
+      }
+     }
+    },
+    {
+     "name": "GET XPath sur le CV",
+     "event": [
+      {
+       "listen": "test",
+       "script": {
+        "type": "text/javascript",
+        "exec": [
+         "pm.test(\"Statut 200\", () => pm.response.to.have.status(200));",
+         "pm.test(\"2 certificats\", () => pm.expect(pm.response.json().resultats[0]).to.eql(\"2\"));"
+        ]
+       }
+      }
+     ],
+     "request": {
+      "method": "GET",
+      "header": [],
+      "url": {
+       "raw": "{{releves}}/api/cv/1/xpath?expr=count(%2F%2Fcertificat)",
+       "host": [
+        "{{releves}}"
+       ],
+       "path": [
+        "api",
+        "cv",
+        "1",
+        "xpath"
+       ],
+       "query": [
+        {
+         "key": "expr",
+         "value": "count(%2F%2Fcertificat)"
+        }
+       ]
+      }
+     }
+    }
+   ]
+  },
+  {
+   "name": "7. Nettoyage (DELETE)",
+   "item": [
+    {
+     "name": "DELETE offre créée (204)",
+     "event": [
+      {
+       "listen": "test",
+       "script": {
+        "type": "text/javascript",
+        "exec": [
+         "pm.test(\"Statut 204\", () => pm.response.to.have.status(204));"
+        ]
+       }
+      }
+     ],
+     "request": {
+      "method": "DELETE",
+      "header": [],
+      "url": {
+       "raw": "{{notes}}/api/offres/{{offreId}}",
+       "host": [
+        "{{notes}}"
+       ],
+       "path": [
+        "api",
+        "offres",
+        "{{offreId}}"
+       ]
+      }
+     }
+    },
+    {
+     "name": "DELETE la note (204)",
+     "event": [
+      {
+       "listen": "test",
+       "script": {
+        "type": "text/javascript",
+        "exec": [
+         "pm.test(\"Statut 204\", () => pm.response.to.have.status(204));"
+        ]
+       }
+      }
+     ],
+     "request": {
+      "method": "DELETE",
+      "header": [],
+      "url": {
+       "raw": "{{notes}}/api/notes/{{noteId}}",
+       "host": [
+        "{{notes}}"
+       ],
+       "path": [
+        "api",
+        "notes",
+        "{{noteId}}"
+       ]
+      }
+     }
+    },
+    {
+     "name": "DELETE la matière (204)",
+     "event": [
+      {
+       "listen": "test",
+       "script": {
+        "type": "text/javascript",
+        "exec": [
+         "pm.test(\"Statut 204\", () => pm.response.to.have.status(204));"
+        ]
+       }
+      }
+     ],
+     "request": {
+      "method": "DELETE",
+      "header": [],
+      "url": {
+       "raw": "{{notes}}/api/matieres/{{matiereId}}",
+       "host": [
+        "{{notes}}"
+       ],
+       "path": [
+        "api",
+        "matieres",
+        "{{matiereId}}"
+       ]
+      }
+     }
+    },
+    {
+     "name": "DELETE l'étudiant (204)",
+     "event": [
+      {
+       "listen": "test",
+       "script": {
+        "type": "text/javascript",
+        "exec": [
+         "pm.test(\"Statut 204\", () => pm.response.to.have.status(204));"
+        ]
+       }
+      }
+     ],
+     "request": {
+      "method": "DELETE",
+      "header": [],
+      "url": {
+       "raw": "{{notes}}/api/etudiants/{{etudiantId}}",
+       "host": [
+        "{{notes}}"
+       ],
+       "path": [
+        "api",
+        "etudiants",
+        "{{etudiantId}}"
+       ]
+      }
+     }
+    },
+    {
+     "name": "DELETE déjà supprimé (404)",
+     "event": [
+      {
+       "listen": "test",
+       "script": {
+        "type": "text/javascript",
+        "exec": [
+         "pm.test(\"Statut 404\", () => pm.response.to.have.status(404));"
+        ]
+       }
+      }
+     ],
+     "request": {
+      "method": "DELETE",
+      "header": [],
+      "url": {
+       "raw": "{{notes}}/api/etudiants/{{etudiantId}}",
+       "host": [
+        "{{notes}}"
+       ],
+       "path": [
+        "api",
+        "etudiants",
+        "{{etudiantId}}"
+       ]
+      }
+     }
+    }
+   ]
+  }
+ ]
+}

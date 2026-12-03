@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- CV d'employabilité de l'étudiant 1 (jeu de test de database/notafss.sql), produit par GET /notafss-releves/api/cv/1 -->
+<cv dateEdition="2026-12-02">
+    <etablissement>Faculté des Sciences de Sfax</etablissement>
+    <formation code="LSI3">Licence en Sciences de l'Informatique</formation>
+    <etudiant id="1" matricule="21301001">
+        <nom>Essafi</nom>
+        <prenom>Mohamed Yassine</prenom>
+    </etudiant>
+    <resultat>
+        <moyenne>15.8</moyenne>
+        <mention>Bien</mention>
+    </resultat>
+    <competences>
+        <competence code="JAVA" transversale="false" evaluee="true">
+            <nom>Programmation Java</nom>
+            <pourcentage>80.0</pourcentage>
+        </competence>
+        <competence code="XML" transversale="false" evaluee="true">
+            <nom>XML et services web</nom>
+            <pourcentage>85.0</pourcentage>
+        </competence>
+        <competence code="BD" transversale="false" evaluee="true">
+            <nom>Bases de données</nom>
+            <pourcentage>75.0</pourcentage>
+        </competence>
+        <competence code="RES" transversale="false" evaluee="true">
+            <nom>Réseaux</nom>
+            <pourcentage>70.0</pourcentage>
+        </competence>
+        <competence code="GL" transversale="false" evaluee="true">
+            <nom>Génie logiciel</nom>
+            <pourcentage>80.0</pourcentage>
+        </competence>
+        <competence code="C" transversale="false" evaluee="true">
+            <nom>Programmation C</nom>
+            <pourcentage>75.0</pourcentage>
+        </competence>
+        <competence code="ANG" transversale="true" evaluee="true">
+            <nom>Anglais</nom>
+            <pourcentage>90.0</pourcentage>
+        </competence>
+    </competences>
+    <langues>
+        <langue niveau="B2">Anglais</langue>
+        <langue niveau="C1">Français</langue>
+    </langues>
+    <certificats>
+        <certificat code="ORA-JSE17" annee="2026">
+            <nom>Oracle Certified Professional: Java SE 17 Developer</nom>
+            <organisme>Oracle</organisme>
+        </certificat>
+        <certificat code="TOEIC" annee="2025">
+            <nom>TOEIC Listening and Reading</nom>
+            <organisme>ETS</organisme>
+        </certificat>
+    </certificats>
+</cv>

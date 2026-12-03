@@ -1,0 +1,151 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  NotaFSS : schéma du plan d'études d'une formation (matières, coefficients, crédits, enseignants).
+  Contraintes : types et restrictions (patterns, bornes, énumérations),
+  unicité (xs:key) et intégrité référentielle (xs:keyref).
+-->
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema" elementFormDefault="qualified">
+
+    <!-- ===================== Types simples ===================== -->
+    <xs:simpleType name="codeMatiereType">
+        <xs:restriction base="xs:string">
+            <xs:pattern value="[A-Z]{3}[0-9]{3}"/>
+        </xs:restriction>
+    </xs:simpleType>
+
+    <xs:simpleType name="idEnseignantType">
+        <xs:restriction base="xs:string">
+            <xs:pattern value="E[0-9]{2}"/>
+        </xs:restriction>
+    </xs:simpleType>
+
+    <xs:simpleType name="coefficientType">
+        <xs:restriction base="xs:positiveInteger">
+            <xs:maxInclusive value="5"/>
+        </xs:restriction>
+    </xs:simpleType>
+
+    <xs:simpleType name="creditsType">
+        <xs:restriction base="xs:positiveInteger">
+            <xs:maxInclusive value="10"/>
+        </xs:restriction>
+    </xs:simpleType>
+
+    <xs:simpleType name="semestreType">
+        <xs:restriction base="xs:positiveInteger">
+            <xs:minInclusive value="1"/>
+            <xs:maxInclusive value="6"/>
+        </xs:restriction>
+    </xs:simpleType>
+
+    <xs:simpleType name="heuresType">
+        <xs:restriction base="xs:decimal">
+            <xs:minInclusive value="0"/>
+            <xs:maxInclusive value="90"/>
+        </xs:restriction>
+    </xs:simpleType>
+
+    <xs:simpleType name="gradeType">
+        <xs:restriction base="xs:string">
+            <xs:enumeration value="Professeur"/>
+            <xs:enumeration value="Maître de conférences"/>
+            <xs:enumeration value="Maître assistant"/>
+            <xs:enumeration value="Assistant"/>
+        </xs:restriction>
+    </xs:simpleType>
+
+    <xs:simpleType name="emailType">
+        <xs:restriction base="xs:string">
+            <xs:pattern value="[^@\s]+@[^@\s]+\.[a-z]{2,}"/>
+        </xs:restriction>
+    </xs:simpleType>
+
+    <xs:simpleType name="anneeType">
+        <xs:restriction base="xs:string">
+            <xs:pattern value="[0-9]{4}-[0-9]{4}"/>
+        </xs:restriction>
+    </xs:simpleType>
+
+    <!-- ===================== Types complexes ===================== -->
+    <xs:complexType name="enseignantType">
+        <xs:sequence>
+            <xs:element name="nom" type="xs:string"/>
+            <xs:element name="prenom" type="xs:string"/>
+            <xs:element name="email" type="emailType"/>
+        </xs:sequence>
+        <xs:attribute name="id" type="idEnseignantType" use="required"/>
+        <xs:attribute name="grade" type="gradeType" use="required"/>
+    </xs:complexType>
+
+    <xs:complexType name="volumeHoraireType">
+        <xs:attribute name="cours" type="heuresType" use="required"/>
+        <xs:attribute name="td" type="heuresType" default="0"/>
+        <xs:attribute name="tp" type="heuresType" default="0"/>
+    </xs:complexType>
+
+    <xs:complexType name="matiereType">
+        <xs:sequence>
+            <xs:element name="nom" type="xs:string"/>
+            <xs:element name="volumeHoraire" type="volumeHoraireType"/>
+        </xs:sequence>
+        <xs:attribute name="code" type="codeMatiereType" use="required"/>
+        <xs:attribute name="coefficient" type="coefficientType" use="required"/>
+        <xs:attribute name="credits" type="creditsType" use="required"/>
+        <xs:attribute name="enseignant" type="idEnseignantType" use="required"/>
+    </xs:complexType>
+
+    <xs:complexType name="semestreTypeComplexe">
+        <xs:sequence>
+            <xs:element name="matiere" type="matiereType" minOccurs="1" maxOccurs="unbounded"/>
+        </xs:sequence>
+        <xs:attribute name="numero" type="semestreType" use="required"/>
+    </xs:complexType>
+
+    <!-- ===================== Élément racine ===================== -->
+    <xs:element name="planEtudes">
+        <xs:complexType>
+            <xs:sequence>
+                <xs:element name="formation">
+                    <xs:complexType>
+                        <xs:sequence>
+                            <xs:element name="intitule" type="xs:string"/>
+                            <xs:element name="etablissement" type="xs:string"/>
+                        </xs:sequence>
+                        <xs:attribute name="code" type="xs:string" use="required"/>
+                        <xs:attribute name="niveau" type="semestreType" use="required"/>
+                    </xs:complexType>
+                </xs:element>
+                <xs:element name="enseignants">
+                    <xs:complexType>
+                        <xs:sequence>
+                            <xs:element name="enseignant" type="enseignantType" maxOccurs="unbounded"/>
+                        </xs:sequence>
+                    </xs:complexType>
+                </xs:element>
+                <xs:element name="semestres">
+                    <xs:complexType>
+                        <xs:sequence>
+                            <xs:element name="semestre" type="semestreTypeComplexe" maxOccurs="2"/>
+                        </xs:sequence>
+                    </xs:complexType>
+                </xs:element>
+            </xs:sequence>
+            <xs:attribute name="anneeUniversitaire" type="anneeType" use="required"/>
+        </xs:complexType>
+
+        <!-- Unicité des identifiants -->
+        <xs:key name="cleEnseignant">
+            <xs:selector xpath="enseignants/enseignant"/>
+            <xs:field xpath="@id"/>
+        </xs:key>
+        <xs:key name="cleMatiere">
+            <xs:selector xpath="semestres/semestre/matiere"/>
+            <xs:field xpath="@code"/>
+        </xs:key>
+        <!-- Intégrité référentielle : chaque matière cite un enseignant existant -->
+        <xs:keyref name="refEnseignant" refer="cleEnseignant">
+            <xs:selector xpath="semestres/semestre/matiere"/>
+            <xs:field xpath="@enseignant"/>
+        </xs:keyref>
+    </xs:element>
+</xs:schema>

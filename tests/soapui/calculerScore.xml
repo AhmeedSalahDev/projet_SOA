@@ -1,0 +1,19 @@
+<soapenv:Envelope xmlns:soapenv="http://schemas.xmlsoap.org/soap/envelope/"
+                  xmlns:cal="http://notafss.fss.tn/calcul">
+   <soapenv:Header/>
+   <soapenv:Body>
+      <cal:calculerScore>
+         <demande>
+            <typeOffre>STAGE</typeOffre>
+            <niveauRequis>B1</niveauRequis>
+            <niveauEtudiant>B2</niveauEtudiant>
+            <critere><competence>JAVA</competence><poids>35</poids><pourcentage>80</pourcentage><transversale>false</transversale></critere>
+            <critere><competence>XML</competence><poids>30</poids><pourcentage>85</pourcentage><transversale>false</transversale></critere>
+            <critere><competence>BD</competence><poids>15</poids><pourcentage>75</pourcentage><transversale>false</transversale></critere>
+            <critere><competence>GL</competence><poids>10</poids><pourcentage>80</pourcentage><transversale>false</transversale></critere>
+            <critere><competence>ANG</competence><poids>10</poids><pourcentage>90</pourcentage><transversale>true</transversale></critere>
+            <bonus>5</bonus>
+         </demande>
+      </cal:calculerScore>
+   </soapenv:Body>
+</soapenv:Envelope>

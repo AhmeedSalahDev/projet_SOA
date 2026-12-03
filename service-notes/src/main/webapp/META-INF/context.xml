@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  Le war embarque jaxws-rt (via client-calcul) uniquement pour CONSOMMER le service SOAP.
+  On empêche Tomcat de lancer son initialiseur serveur JAX-WS, inutile ici.
+-->
+<Context containerSciFilter="WSServletContainerInitializer"/>

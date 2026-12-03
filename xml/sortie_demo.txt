@@ -1,0 +1,58 @@
+=== 1. Validation XSD ===
+[OK] plan_etudes.xml est valide selon plan_etudes.xsd
+[OK] releve_exemple.xml est valide selon releve.xsd
+[OK] cv_exemple.xml est valide selon cv.xsd
+
+=== 2. Documents volontairement faux (doivent être rejetés) ===
+[OK] note 25 (> 20) → rejeté : cvc-maxInclusive-valid: Value '25' is not facet-valid with respect to maxInclusive '20.0' for type 'noteType'.
+[OK] mention inconnue → rejeté : cvc-enumeration-valid: Value 'Excellent' is not facet-valid with respect to enumeration '[Ajourné, Passable, Assez bien, Bien, Très bien]'. It must be a value from the enumeration.
+[OK] enseignant inexistant (keyref) → rejeté : cvc-identity-constraint.4.3: Key 'refEnseignant' with value 'E99' not found for identity constraint of element 'planEtudes'.
+[OK] code matière en double (key) → rejeté : cvc-identity-constraint.4.2.2: Duplicate key value [SOA301] declared for identity constraint "cleMatiere" of element "planEtudes".
+[OK] CV : niveau de langue D1 (hors CECRL) → rejeté : cvc-enumeration-valid: Value 'D1' is not facet-valid with respect to enumeration '[A1, A2, B1, B2, C1, C2]'. It must be a value from the enumeration.
+[OK] CV : compétence à 120 % → rejeté : cvc-maxInclusive-valid: Value '120' is not facet-valid with respect to maxInclusive '100.0' for type 'pourcentageType'.
+
+=== 3. Requêtes XPath ===
+[OK] Q1  Intitulés des matières du semestre 5
+     /planEtudes/semestres/semestre[@numero='5']/matiere/nom
+     → [Architecture SOA et services web, Java EE, Bases de données avancées]
+[OK] Q2  Codes des matières de coefficient ≥ 3
+     //matiere[@coefficient >= 3]/@code
+     → [SOA301, JEE302]
+[OK] Q3  Total des crédits de la formation
+     sum(//matiere/@credits)
+     → [30]
+[OK] Q4  Nombre de matières
+     count(//matiere)
+     → [6]
+[OK] Q5  Matières enseignées par Ben Ali (jointure par clé)
+     //matiere[@enseignant = //enseignant[nom='Ben Ali']/@id]/@code
+     → [SOA301, GLO306]
+[OK] Q6  Volume de TP de la matière SOA301
+     //matiere[@code='SOA301']/volumeHoraire/@tp
+     → [21]
+[OK] Q7  Nom complet de l'étudiant
+     concat(/releve/etudiant/prenom, ' ', /releve/etudiant/nom)
+     → [Mohamed Yassine Essafi]
+[OK] Q8  Matières où la note est ≥ 16
+     //matiere[note >= 16]/@code
+     → [ANG305, GLO306, JEE302, SOA301]
+[OK] Q9  Meilleure note
+     //matiere[not(note < //matiere/note)]/nom
+     → [Anglais]
+[OK] Q10 Mention et décision
+     concat(//resultat/mention, ' – ', //resultat/decision)
+     → [Bien – Admis]
+[OK] Q11 CV : compétences ≥ 80 %
+     //competence[pourcentage >= 80]/@code
+     → [JAVA, XML, GL, ANG]
+[OK] Q12 CV : niveau d'anglais
+     //langue[. = 'Anglais']/@niveau
+     → [B2]
+[OK] Q13 CV : nombre de certificats
+     count(//certificat)
+     → [2]
+[OK] Q14 CV : meilleure compétence non transversale
+     //competence[@transversale='false' and not(pourcentage < //competence[@transversale='false']/pourcentage)]/nom
+     → [XML et services web]
+
+TOUT EST CONFORME

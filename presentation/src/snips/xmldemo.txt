@@ -1,0 +1,18 @@
+=== 1. Validation XSD ===
+[OK] plan_etudes.xml est valide selon plan_etudes.xsd
+[OK] releve_exemple.xml est valide selon releve.xsd
+[OK] cv_exemple.xml est valide selon cv.xsd
+
+=== 2. Documents volontairement faux (doivent être rejetés) ===
+[OK] note 25 (> 20) → rejeté (cvc-maxInclusive-valid)
+[OK] enseignant inexistant (keyref) → rejeté (cvc-identity-constraint.4.3)
+[OK] CV : niveau de langue D1 (hors CECRL) → rejeté (cvc-enumeration-valid)
+[OK] CV : compétence à 120 % → rejeté (cvc-maxInclusive-valid)
+
+=== 3. Requêtes XPath ===
+[OK] Q5  //matiere[@enseignant = //enseignant[nom='Ben Ali']/@id]/@code → [SOA301, GLO306]
+[OK] Q11 //competence[pourcentage >= 80]/@code        → [JAVA, XML, GL, ANG]
+[OK] Q12 //langue[. = 'Anglais']/@niveau              → [B2]
+[OK] Q13 count(//certificat)                          → [2]
+
+TOUT EST CONFORME

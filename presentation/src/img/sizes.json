@@ -1,0 +1,70 @@
+{
+ "CalculScore": [
+  1014,
+  464
+ ],
+ "CalculWS": [
+  816,
+  419
+ ],
+ "EtudiantResource": [
+  924,
+  621
+ ],
+ "ICalculWS": [
+  870,
+  486
+ ],
+ "NoteMetier": [
+  807,
+  374
+ ],
+ "ResultatMoyenne": [
+  951,
+  374
+ ],
+ "classement": [
+  897,
+  441
+ ],
+ "dao": [
+  788,
+  351
+ ],
+ "proxy": [
+  951,
+  374
+ ],
+ "releve_xml": [
+  969,
+  509
+ ],
+ "releve_xsd": [
+  906,
+  621
+ ],
+ "soap_fault": [
+  816,
+  284
+ ],
+ "soap_reponse": [
+  852,
+  441
+ ],
+ "soap_requete": [
+  906,
+  464
+ ],
+ "sql": [
+  743,
+  441
+ ],
+ "wsdl": [
+  888,
+  509
+ ],
+ "xmldemo": [
+  857,
+  486
+ ]
+}

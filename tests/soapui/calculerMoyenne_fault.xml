@@ -1,0 +1,13 @@
+<soapenv:Envelope xmlns:soapenv="http://schemas.xmlsoap.org/soap/envelope/"
+                  xmlns:cal="http://notafss.fss.tn/calcul">
+   <soapenv:Header/>
+   <soapenv:Body>
+      <cal:calculerMoyenne>
+         <lignes>
+            <matiere>SOA301</matiere>
+            <coefficient>3</coefficient>
+            <note>25</note>
+         </lignes>
+      </cal:calculerMoyenne>
+   </soapenv:Body>
+</soapenv:Envelope>

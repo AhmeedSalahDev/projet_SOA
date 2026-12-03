@@ -1,0 +1,134 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  NotaFSS : schéma du relevé de notes officiel (document échangé entre établissements).
+  Valide la structure (séquences, cardinalités) ET les valeurs (types, restrictions).
+-->
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema" elementFormDefault="qualified">
+
+    <!-- ===================== Types simples (restrictions) ===================== -->
+    <xs:simpleType name="noteType">
+        <xs:restriction base="xs:decimal">
+            <xs:minInclusive value="0"/>
+            <xs:maxInclusive value="20"/>
+            <xs:fractionDigits value="2"/>
+        </xs:restriction>
+    </xs:simpleType>
+
+    <xs:simpleType name="coefficientType">
+        <xs:restriction base="xs:decimal">
+            <xs:minInclusive value="1"/>
+            <xs:maxInclusive value="5"/>
+        </xs:restriction>
+    </xs:simpleType>
+
+    <xs:simpleType name="codeMatiereType">
+        <xs:restriction base="xs:string">
+            <xs:pattern value="[A-Z]{3}[0-9]{3}"/>
+        </xs:restriction>
+    </xs:simpleType>
+
+    <xs:simpleType name="matriculeType">
+        <xs:restriction base="xs:string">
+            <xs:pattern value="[0-9]{8}"/>
+        </xs:restriction>
+    </xs:simpleType>
+
+    <xs:simpleType name="anneeType">
+        <xs:restriction base="xs:string">
+            <xs:pattern value="[0-9]{4}-[0-9]{4}"/>
+        </xs:restriction>
+    </xs:simpleType>
+
+    <xs:simpleType name="mentionType">
+        <xs:restriction base="xs:string">
+            <xs:enumeration value="Ajourné"/>
+            <xs:enumeration value="Passable"/>
+            <xs:enumeration value="Assez bien"/>
+            <xs:enumeration value="Bien"/>
+            <xs:enumeration value="Très bien"/>
+        </xs:restriction>
+    </xs:simpleType>
+
+    <xs:simpleType name="decisionType">
+        <xs:restriction base="xs:string">
+            <xs:enumeration value="Admis"/>
+            <xs:enumeration value="Rattrapage"/>
+        </xs:restriction>
+    </xs:simpleType>
+
+    <xs:simpleType name="statutType">
+        <xs:restriction base="xs:string">
+            <xs:enumeration value="Validée"/>
+            <xs:enumeration value="Non validée"/>
+        </xs:restriction>
+    </xs:simpleType>
+
+    <xs:simpleType name="texteNonVide">
+        <xs:restriction base="xs:string">
+            <xs:minLength value="1"/>
+        </xs:restriction>
+    </xs:simpleType>
+
+    <!-- ===================== Types complexes ===================== -->
+    <xs:complexType name="formationType">
+        <xs:simpleContent>
+            <xs:extension base="texteNonVide">
+                <xs:attribute name="code" type="xs:string" use="required"/>
+            </xs:extension>
+        </xs:simpleContent>
+    </xs:complexType>
+
+    <xs:complexType name="etudiantType">
+        <xs:sequence>
+            <xs:element name="nom" type="texteNonVide"/>
+            <xs:element name="prenom" type="texteNonVide"/>
+        </xs:sequence>
+        <xs:attribute name="id" type="xs:positiveInteger" use="required"/>
+        <xs:attribute name="matricule" type="matriculeType" use="required"/>
+    </xs:complexType>
+
+    <xs:complexType name="matiereType">
+        <xs:sequence>
+            <xs:element name="nom" type="texteNonVide"/>
+            <xs:element name="note" type="noteType"/>
+            <xs:element name="statut" type="statutType"/>
+        </xs:sequence>
+        <xs:attribute name="code" type="codeMatiereType" use="required"/>
+        <xs:attribute name="coefficient" type="coefficientType" use="required"/>
+    </xs:complexType>
+
+    <xs:complexType name="resultatType">
+        <xs:sequence>
+            <xs:element name="moyenne" type="noteType"/>
+            <xs:element name="mention" type="mentionType"/>
+            <xs:element name="decision" type="decisionType"/>
+            <xs:element name="totalCoefficients" type="xs:decimal"/>
+        </xs:sequence>
+    </xs:complexType>
+
+    <!-- ===================== Élément racine ===================== -->
+    <xs:element name="releve">
+        <xs:complexType>
+            <xs:sequence>
+                <xs:element name="etablissement" type="texteNonVide"/>
+                <xs:element name="formation" type="formationType"/>
+                <xs:element name="etudiant" type="etudiantType"/>
+                <xs:element name="matieres">
+                    <xs:complexType>
+                        <xs:sequence>
+                            <xs:element name="matiere" type="matiereType" maxOccurs="unbounded"/>
+                        </xs:sequence>
+                    </xs:complexType>
+                </xs:element>
+                <xs:element name="resultat" type="resultatType"/>
+            </xs:sequence>
+            <xs:attribute name="anneeUniversitaire" type="anneeType" use="required"/>
+            <xs:attribute name="dateEdition" type="xs:date" use="required"/>
+        </xs:complexType>
+        <!-- Une matière n'apparaît qu'une fois dans le relevé -->
+        <xs:unique name="matiereUnique">
+            <xs:selector xpath="matieres/matiere"/>
+            <xs:field xpath="@code"/>
+        </xs:unique>
+    </xs:element>
+</xs:schema>

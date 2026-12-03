@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<releve anneeUniversitaire="2026-2027" dateEdition="2026-11-29">
+  <etablissement>Faculté des Sciences de Sfax</etablissement>
+  <formation code="LSI3">Licence en Sciences de l'Informatique</formation>
+  <etudiant id="3" matricule="21301003">
+    <nom>Trabelsi</nom>
+    <prenom>Sarra</prenom>
+  </etudiant>
+  <matieres>
+    <matiere code="SOA301" coefficient="3.0">
+      <nom>Architecture SOA et services web</nom>
+      <note>12.0</note>
+      <statut>Validée</statut>
+    </matiere>
+    <matiere code="JEE302" coefficient="3.0">
+      <nom>Java EE</nom>
+      <note>15.0</note>
+      <statut>Validée</statut>
+    </matiere>
+    <matiere code="RES304" coefficient="2.0">
+      <nom>Réseaux</nom>
+      <note>8.0</note>
+      <statut>Non validée</statut>
+    </matiere>
+  </matieres>
+  <resultat>
+    <moyenne>12.13</moyenne>
+    <mention>Assez bien</mention>
+    <decision>Admis</decision>
+    <totalCoefficients>8.0</totalCoefficients>
+  </resultat>
+</releve>

@@ -1,0 +1,19 @@
+<portType name="ICalculWS">
+  <operation name="calculerMoyenne"> … </operation>
+  <operation name="calculerScore">
+    <input  message="tns:calculerScore"/>
+    <output message="tns:calculerScoreResponse"/>
+    <fault  message="tns:CriteresInvalidesException" name="CriteresInvalidesException"/>
+  </operation>
+</portType>
+
+<!-- CalculService?xsd=1 : types générés par JAXB -->
+<xs:complexType name="demandeScore">
+  <xs:sequence>
+    <xs:element name="typeOffre" type="xs:string"/>
+    <xs:element name="niveauRequis" type="xs:string" minOccurs="0"/>
+    <xs:element name="niveauEtudiant" type="xs:string" minOccurs="0"/>
+    <xs:element name="critere" type="tns:critereScore" maxOccurs="unbounded"/>
+    <xs:element name="bonus" type="xs:double" minOccurs="0" maxOccurs="unbounded"/>
+  </xs:sequence>
+</xs:complexType>

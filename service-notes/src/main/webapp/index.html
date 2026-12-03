@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>NotaFSS – Notes et employabilité</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<aside class="sidebar">
+    <div class="brand">
+        <div class="logo">N</div>
+        <div>
+            <div class="brand-name">NotaFSS</div>
+            <div class="brand-sub">Faculté des Sciences de Sfax</div>
+        </div>
+    </div>
+    <nav id="menu">
+        <div class="groupe" data-mode="entreprise">Scolarité</div>
+        <a data-vue="accueil" data-mode="entreprise" class="actif"><span class="ic">◉</span> Tableau de bord</a>
+        <a data-vue="etudiants" data-mode="entreprise"><span class="ic">◍</span> Étudiants</a>
+        <a data-vue="matieres" data-mode="entreprise"><span class="ic">▤</span> Matières</a>
+        <a data-vue="notes" data-mode="entreprise"><span class="ic">✎</span> Notes</a>
+        <a data-vue="resultats" data-mode="entreprise"><span class="ic">★</span> Résultats</a>
+        <a data-vue="releve" data-mode="entreprise"><span class="ic">&lt;/&gt;</span> Relevé XML</a>
+        <div class="groupe" data-mode="tous">Employabilité</div>
+        <a data-vue="monEspace" data-mode="etudiant"><span class="ic">◎</span> Mon espace</a>
+        <a data-vue="competences" data-mode="tous"><span class="ic">◆</span> Compétences</a>
+        <a data-vue="offres" data-mode="entreprise"><span class="ic">▣</span> Offres</a>
+        <a data-vue="classement" data-mode="entreprise"><span class="ic">≡</span> Classement</a>
+    </nav>
+    <div class="services">
+        <div class="services-titre">Services</div>
+        <div class="service"><i class="pastille rest"></i>Notes · REST + MySQL</div>
+        <div class="service"><i class="pastille soap"></i>Calcul · SOAP</div>
+        <div class="service"><i class="pastille xml"></i>Relevés · XML</div>
+    </div>
+</aside>
+
+<main>
+    <header class="entete">
+        <div>
+            <h1 id="titre">Tableau de bord</h1>
+            <p id="sous-titre" class="muted">Vue d'ensemble de la plateforme</p>
+        </div>
+        <div class="mode">
+            <select id="etudiant-courant" class="cache" aria-label="Étudiant connecté"></select>
+            <div class="segment" role="group" aria-label="Vue">
+                <button type="button" id="vue-entreprise" class="actif">Vue entreprise / faculté</button>
+                <button type="button" id="vue-etudiant">Vue étudiant</button>
+            </div>
+        </div>
+    </header>
+    <div id="alerte" class="alerte cache" role="alert"></div>
+    <section id="vue"></section>
+</main>
+
+<div id="modale" class="modale cache">
+    <div class="modale-boite">
+        <h2 id="modale-titre"></h2>
+        <form id="modale-form" autocomplete="off"></form>
+    </div>
+</div>
+
+<script src="js/api.js"></script>
+<script src="js/app.js"></script>
+<script src="js/employabilite.js"></script>
+</body>
+</html>

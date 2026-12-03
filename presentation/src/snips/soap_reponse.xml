@@ -1,0 +1,16 @@
+<S:Envelope xmlns:S="http://schemas.xmlsoap.org/soap/envelope/">
+  <S:Body>
+    <ns2:calculerScoreResponse xmlns:ns2="http://notafss.fss.tn/calcul">
+      <resultat>
+        <score>85.8</score> <base>80.8</base> <bonus>5.0</bonus>
+        <incomplet>false</incomplet> <elimine>false</elimine>
+        <detail><competence>JAVA</competence><poids>35</poids>
+                <poidsEffectif>38.9</poidsEffectif><contribution>31.1</contribution>
+                <retire>false</retire></detail>
+        <!-- XML, BD, GL … -->
+        <detail><competence>ANG</competence><poids>10</poids>
+                <poidsEffectif>0.0</poidsEffectif><retire>true</retire></detail>
+      </resultat>
+    </ns2:calculerScoreResponse>
+  </S:Body>
+</S:Envelope>

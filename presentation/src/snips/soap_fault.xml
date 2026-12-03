@@ -1,0 +1,9 @@
+<S:Fault xmlns:ns4="http://www.w3.org/2003/05/soap-envelope">
+  <faultcode>S:Server</faultcode>
+  <faultstring>La somme des poids doit valoir 100 (actuellement 90)</faultstring>
+  <detail>
+    <ns2:CriteresInvalides xmlns:ns2="http://notafss.fss.tn/calcul">
+      <message>La somme des poids doit valoir 100 (actuellement 90)</message>
+    </ns2:CriteresInvalides>
+  </detail>
+</S:Fault>

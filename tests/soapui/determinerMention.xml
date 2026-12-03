@@ -1,0 +1,9 @@
+<soapenv:Envelope xmlns:soapenv="http://schemas.xmlsoap.org/soap/envelope/"
+                  xmlns:cal="http://notafss.fss.tn/calcul">
+   <soapenv:Header/>
+   <soapenv:Body>
+      <cal:determinerMention>
+         <moyenne>15.5</moyenne>
+      </cal:determinerMention>
+   </soapenv:Body>
+</soapenv:Envelope>
